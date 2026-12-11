@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixora — Free Wallpapers</title>
+<style>
+:root{--bg:#090914;--panel:#121222;--line:#26263d;--text:#f5f3ff;--muted:#aaa8c4;--purple:#7c3aed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090914ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 22px;display:flex;gap:18px;align-items:center}
+.logo{font-weight:900;font-size:22px;white-space:nowrap}.logo span{color:#a78bfa}
+.search{flex:1;min-width:80px;background:#151526;border:1px solid #33334e;border-radius:25px;padding:12px 16px;color:white;font-size:15px;outline:none}
+button{cursor:pointer;border:0;color:white;background:#24243b;padding:10px 14px;border-radius:22px;font-weight:600}
+button.active, .primary{background:linear-gradient(120deg,#6d28d9,#9333ea)}
+main{max-width:1400px;margin:auto;padding:20px}
+.hero{padding:26px;border:1px solid #383052;border-radius:18px;background:linear-gradient(110deg,#21123c,#11152e);margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,38px)}.hero p{color:#c5bddf;margin:0}
+.filters{display:flex;gap:9px;overflow:auto;padding:4px 0 17px}.filters button{white-space:nowrap;background:#171728;border:1px solid var(--line)}.filters button.active{background:var(--purple)}
+.grid{columns:4 210px;column-gap:14px}.card{break-inside:avoid;margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative}
+.card img{width:100%;display:block;min-height:160px;max-height:460px;object-fit:cover;background:#202034}
+.info{padding:10px 12px;display:flex;align-items:center;gap:8px}.title{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.like{background:#25253a;padding:7px 10px}.like.liked{color:#ff7ca8}.download{background:#6d28d9;padding:8px 11px;border-radius:9px;text-decoration:none;color:white;font-weight:600;font-size:13px}
+.empty{display:none;color:var(--muted);padding:30px;text-align:center}.note{color:var(--muted);font-size:12px;margin:20px 0}
+@media(max-width:600px){header{padding:10px;gap:9px}.logo{font-size:18px}.hide-mobile{display:none}main{padding:12px}.grid{columns:2 145px;column-gap:9px}.card{margin-bottom:9px}.info{padding:8px;gap:5px}.download{font-size:12px;padding:7px}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🦋 Pix<span>ora</span></div>
+  <input class="search" id="search" placeholder="Search wallpapers..." aria-label="Search wallpapers">
+  <button class="hide-mobile" onclick="alert('Account sign-up will be added when a backend is connected.')">Sign up</button>
+</header>
+<main>
+  <section class="hero">
+    <h1>Beautiful wallpapers for every mood</h1>
+    <p>Explore, download and share your favourite pictures.</p>
+  </section>
+  <nav class="filters" id="filters">
+    <button class="active" data-cat="All">✨ All</button>
+    <button data-cat="Anime">🌸 Anime</button>
+    <button data-cat="Nature">🌿 Nature</button>
+    <button data-cat="Aesthetic">🌅 Aesthetic</button>
+    <button data-cat="Night">🌙 Night</button>
+  </nav>
+  <section class="grid" id="gallery">
+    <article class="card" data-cat="Anime" data-title="anime purple sky">
+      <img loading="lazy" alt="Purple anime sky" src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=700">
+      <div class="info"><span class="title">Purple sky</span><button class="like" aria-label="Like">♡ <span>0</span></button><a class="download" download href="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986">Save</a></div>
+    </article>
+    <article class="card" data-cat="Nature" data-title="forest green nature">
+      <img loading="lazy" alt="Green forest" src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?w=700'">
+      <div class="info"><span class="title">Quiet forest</span><button class="like">♡ <span>0</span></button><a class="download" download href="https://images.unsplash.com/photo-1448375240586-882707db888b">Save</a></div>
+    </article>
+    <article class="card" data-cat="Aesthetic" data-title="sunset aesthetic ocean">
+      <img loading="lazy" alt="Sunset over sea" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700'">
+      <div class="info"><span class="title">Golden sunset</span><button class="like">♡ <span>0</span></button><a class="download" download href="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700">Save</a></div>
+    </article>
+    <article class="card" data-cat="Night" data-title="moon night sky">
+      <img loading="lazy" alt="Moonlit night" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700">
+      <div class="info"><span class="title">Moonlit night</span><button class="like">♡ <span>0</span></button><a class="download" download href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">Save</a></div>
+    </article>
+    <article class="card" data-cat="Nature" data-title="mountains blue">
+      <img loading="lazy" alt="Blue mountains" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700'">
+      <div class="info"><span class="title">Blue mountains</span><button class="like">♡ <span>0</span></button><a class="download" download href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b">Save</a></div>
+    </article>
+    <article class="card" data-cat="Aesthetic" data-title="minimal flowers">
+      <img loading="lazy" alt="Flowers" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700">
+      <div class="info"><span class="title">Soft bloom</span><button class="like">♡ <span>0</span></button><a class="download" download href="https://images.unsplash.com/photo-1490750967868-88aa4486c946">Save</a></div>
+    </article>
+  </section>
+  <div class="empty" id="empty">No matching wallpapers. Try another search.</div>
+  <p class="note">Demo gallery • Images are loaded from Unsplash. This starter does not yet store uploads or user accounts.</p>
+</main>
+<script>
+let category='All';
+const cards=[...document.querySelectorAll('.card')], search=document.getElementById('search');
+function filter(){let q=search.value.toLowerCase(),shown=0;cards.forEach(c=>{let ok=(category==='All'||c.dataset.cat===category)&&c.dataset.title.includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter()}));
+search.addEventListener('input',filter);
+document.querySelectorAll('.like').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('liked');let n=b.querySelector('span');n.textContent=Number(n.textContent)+(b.classList.contains('liked')?1:-1);b.firstChild.textContent=b.classList.contains('liked')?'♥ ':'♡ '}));
+</script>
+</body>
+</html>
