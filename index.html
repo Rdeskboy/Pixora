@@ -71,6 +71,82 @@ main{max-width:1400px;margin:auto;padding:20px}
   <div class="empty" id="empty">No matching wallpapers. Try another search.</div>
   <p class="note">Demo gallery • Images are loaded from Unsplash. This starter does not yet store uploads or user accounts.</p>
 </main>
+  
+<style>
+#pixora-policy {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+#pixora-policy .policy-box {
+  background: #191329;
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  max-width: 450px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  font-family: Arial, sans-serif;
+}
+
+#pixora-policy h2 {
+  color: #c9a7ff;
+}
+
+#pixora-policy button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  margin: 8px 5px 0 0;
+  cursor: pointer;
+}
+
+#pixora-accept {
+  background: #a879ff;
+  color: white;
+}
+
+#pixora-decline {
+  background: #393044;
+  color: white;
+}
+</style>
+
+<div id="pixora-policy">
+  <div class="policy-box">
+    <h2>Welcome to Pixora</h2>
+    <h3>Privacy Policy & Terms of Use</h3>
+
+    <p>Please read these policies before using Pixora.</p>
+
+    <h3>Privacy Policy</h3>
+    <p>Pixora may process information related to your activity, such as wallpaper views, likes, comments and uploads when these features are available.</p>
+
+    <p>Pixora uses GitHub Pages and Supabase to operate the website. Public content may be visible to other visitors.</p>
+
+    <p>Do not share private information such as passwords, phone numbers or home addresses.</p>
+
+    <h3>Terms of Use</h3>
+    <p>Use Pixora respectfully. Do not upload harmful content, spam, or content you do not have permission to share.</p>
+
+    <p>Do not attempt to damage or misuse the website.</p>
+
+    <p>Contact: YOUR EMAIL ADDRESS</p>
+
+    <p>By selecting Accept, you confirm that you have read and agree to these policies.</p>
+
+    <button id="pixora-accept">Accept</button>
+    <button id="pixora-decline">Decline</button>
+  </div>
+</div>
+  
   PIXORA — Privacy Policy & Terms of Use
 
 Last updated: December 2026
@@ -162,6 +238,22 @@ const pixoraDB = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+  const policy = document.getElementById("pixora-policy");
+const acceptBtn = document.getElementById("pixora-accept");
+const declineBtn = document.getElementById("pixora-decline");
+
+if (localStorage.getItem("pixoraAccepted") === "yes") {
+  policy.style.display = "none";
+}
+
+acceptBtn.addEventListener("click", () => {
+  localStorage.setItem("pixoraAccepted", "yes");
+  policy.style.display = "none";
+});
+
+declineBtn.addEventListener("click", () => {
+  alert("You must accept the policies to use Pixora.");
+});
 </script>
   <script> 
     
