@@ -90,5 +90,17 @@ const pixoraDB = window.supabase.createClient(
   SUPABASE_KEY
 );
 </script>
+  <script>
+async function testPixoraConnection() {
+  const { data, error } = await pixoraDB
+    .from('wallpapers')
+    .select('id')
+    .limit(1);
+
+  alert(error ? 'Connection error: ' + error.message : 'Supabase connected!');
+}
+
+testPixoraConnection();
+  </script>
 </body>
 </html>
