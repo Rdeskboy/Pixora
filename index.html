@@ -79,5 +79,16 @@ document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('clic
 search.addEventListener('input',filter);
 document.querySelectorAll('.like').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('liked');let n=b.querySelector('span');n.textContent=Number(n.textContent)+(b.classList.contains('liked')?1:-1);b.firstChild.textContent=b.classList.contains('liked')?'♥ ':'♡ '}));
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://tlveoayehoylyvwngcsd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_CvntTKrnvKIiylGdVzK-fA_1xtZv2UG";
+
+const pixoraDB = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body>
 </html>
