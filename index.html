@@ -93,7 +93,7 @@ const pixoraDB = window.supabase.createClient(
   <script>
 async function testPixoraConnection() {
   const { data, error } = await pixoraDB
-    .from('Wallpapers')
+    .from('wallpapers')
     .select('id')
     .limit(1);
 
