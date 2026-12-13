@@ -120,6 +120,31 @@ main{max-width:1400px;margin:auto;padding:20px}
   }
 }
   
+/* VOIDORA MOBILE HEADER FIX */
+@media (max-width: 700px) {
+  .main-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .main-header .main-nav {
+    display: none;
+  }
+
+  .main-header .hide-mobile {
+    display: none;
+  }
+
+  .main-header .search {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+  }
+}
+  
 </style>
 </head>
 <body>
