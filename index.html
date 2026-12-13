@@ -209,8 +209,33 @@ declineBtn.addEventListener("click", () => {
   alert("You must accept the policies to use Pixora.");
 });
 </script>
-  <script> 
-    
-  </script>
+<script>
+async function loadSupabaseWallpapers() {
+  const { data, error } = await pixoraDB
+    .from('wallpapers')
+    .select('*');
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const gallery = document.getElementById('gallery');
+
+  data.forEach(wallpaper => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    card.innerHTML = `
+      <img src="${wallpaper.image_url}" alt="${wallpaper.title}">
+      <h3>${wallpaper.title}</h3>
+    `;
+
+    gallery.appendChild(card);
+  });
+}
+
+loadSupabaseWallpapers();
+</script>
 </body>
 </html>
