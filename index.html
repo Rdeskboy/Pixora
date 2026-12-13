@@ -22,19 +22,151 @@ main{max-width:1400px;margin:auto;padding:20px}
 .info{padding:10px 12px;display:flex;align-items:center;gap:8px}.title{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.like{background:#25253a;padding:7px 10px}.like.liked{color:#ff7ca8}.download{background:#6d28d9;padding:8px 11px;border-radius:9px;text-decoration:none;color:white;font-weight:600;font-size:13px}
 .empty{display:none;color:var(--muted);padding:30px;text-align:center}.note{color:var(--muted);font-size:12px;margin:20px 0}
 @media(max-width:600px){header{padding:10px;gap:9px}.logo{font-size:18px}.hide-mobile{display:none}main{padding:12px}.grid{columns:2 145px;column-gap:9px}.card{margin-bottom:9px}.info{padding:8px;gap:5px}.download{font-size:12px;padding:7px}.hero{padding:20px}}
+  
+/* VOIDORA PREMIUM HEADER */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.main-nav a {
+  color: #aaa8c4;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.main-nav a:hover,
+.main-nav .nav-active {
+  color: #c4b5fd;
+}
+
+/* PREMIUM HERO */
+.premium-hero {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding: 45px;
+  background:
+    radial-gradient(ellipse at 80% 50%, #5121a5 0%, transparent 45%),
+    linear-gradient(120deg, #17112d, #090914 75%);
+  border: 1px solid #39305c;
+  border-radius: 22px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-tag {
+  color: #c4b5fd !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px !important;
+}
+
+.premium-hero h1 {
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.premium-hero h1 span {
+  color: #a78bfa;
+}
+
+.premium-hero h2 {
+  font-size: 18px;
+  color: #d8b4fe;
+}
+
+.premium-hero .hero-content > p:not(.hero-tag) {
+  color: #aaa8c4;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background: linear-gradient(120deg, #6d28d9, #9333ea);
+  border-radius: 25px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hero-button:hover {
+  opacity: 0.85;
+}
+
+@media(max-width:600px) {
+  .main-nav {
+    display: none;
+  }
+
+  .premium-hero {
+    min-height: 260px;
+    padding: 25px;
+  }
+}
+  
 </style>
 </head>
 <body>
-<header> 
-  <div class="logo">🐉void<span>ora</span></div>
-  <input class="search" id="search" placeholder="Search wallpapers..." aria-label="Search wallpapers">
-  <button class="hide-mobile" onclick="alert('Account sign-up will be added when a backend is connected.')">Sign up</button>
+
+<header class="main-header">
+  <div class="logo">✦ Void<span>ora</span></div>
+
+  <nav class="main-nav">
+    <a href="#home" class="nav-active">⌂ Home</a>
+    <a href="#gallery">Explore</a>
+    <a href="#filters">Categories</a>
+  </nav>
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Search wallpapers... (Gojo, Naruto, Nature)"
+    aria-label="Search wallpapers"
+  >
+
+  <button class="hide-mobile"
+    onclick="alert('Account sign-up will be added soon.')">
+    Sign up
+  </button>
 </header>
+  
 <main>
-  <section class="hero">
-    <h1>Beautiful wallpapers for every mood</h1>
-    <p>Explore, download and share your favourite pictures.</p>
-  </section>
+  
+<section class="hero premium-hero" id="home">
+  <div class="hero-content">
+    <p class="hero-tag">✦ YOUR WALLPAPER UNIVERSE</p>
+
+    <h1>Explore the world of <span>Voidora</span></h1>
+
+    <h2>Explore. Download. Feel the vibes.</h2>
+
+    <p>
+      Discover stunning anime, nature and aesthetic
+      wallpapers for every mood.
+    </p>
+
+    <a href="#gallery" class="hero-button">
+      Explore Wallpapers →
+    </a>
+  </div>
+</section>
+  
   <nav class="filters" id="filters">
     <button class="active" data-cat="All">✨ All</button>
     <button data-cat="Anime">🌸 Anime</button>
