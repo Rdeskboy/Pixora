@@ -227,6 +227,32 @@ function filter(){let q=search.value.toLowerCase(),shown=0;cards.forEach(c=>{let
 document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter()}));
 search.addEventListener('input',filter);
 document.querySelectorAll('.like').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('liked');let n=b.querySelector('span');n.textContent=Number(n.textContent)+(b.classList.contains('liked')?1:-1);b.firstChild.textContent=b.classList.contains('liked')?'♥ ':'♡ '}));
+  async function loadSupabaseWallpapers() {
+  const { data, error } = await pixoraDB
+    .from('wallpapers')
+    .select('*');
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const gallery = document.getElementById('gallery');
+
+  data.forEach(wallpaper => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    card.innerHTML = `
+      <img src="${wallpaper.image_url}" alt="${wallpaper.title}">
+      <h3>${wallpaper.title}</h3>
+    `;
+
+    gallery.appendChild(card);
+  });
+}
+
+loadSupabaseWallpapers();
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
