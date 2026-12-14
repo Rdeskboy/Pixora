@@ -130,6 +130,83 @@ main{max-width:1400px;margin:auto;padding:20px}
 /* VOIDORA MOBILE HEADER FIX */
 
 
+/* VOIDORA WALLHAVEN-STYLE RESPONSIVE LAYOUT */
+
+.main-header {
+  flex-wrap: wrap;
+}
+
+.grid {
+  columns: unset;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  margin: 0;
+  min-width: 0;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.info {
+  flex-wrap: wrap;
+}
+
+.filters {
+  scrollbar-width: thin;
+}
+
+@media (max-width: 700px) {
+  .main-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .main-nav {
+    grid-column: 1 / -1;
+    overflow-x: auto;
+    gap: 18px;
+  }
+
+  .search {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .main-header .hide-mobile {
+    display: none;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .premium-hero {
+    padding: 25px;
+    min-height: 240px;
+  }
+
+  .premium-hero h1 {
+    font-size: 34px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+  }
+}
+  
   
   
 </style>
