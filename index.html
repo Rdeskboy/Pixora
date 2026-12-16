@@ -14,8 +14,8 @@ header{position:sticky;top:0;z-index:5;background:#090914ee;backdrop-filter:blur
 button{cursor:pointer;border:0;color:white;background:#24243b;padding:10px 14px;border-radius:22px;font-weight:600}
 button.active, .primary{background:linear-gradient(120deg,#6d28d9,#9333ea)}
 main {
-  width: 100px;
-  max-width: 1400;
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -172,7 +172,7 @@ main {
 }
 
 
-
+@media (max-width: 700px) {
   .main-nav {
     grid-column: 1 / -1;
     overflow-x: auto;
@@ -193,7 +193,7 @@ main {
   }
 
   .premium-hero {
-    padding: 25px;
+    padding: 0;
     min-height: 240px;
   }
 
@@ -254,7 +254,11 @@ main {
   bottom: 25px;
   left: 25px;
 }
-  
+ @media (max-width: 700px) {
+  .slideshow-hero {
+    min-height: 260px;
+  }
+ } 
 </style>
 </head>
 <body>
