@@ -14,9 +14,9 @@ header{position:sticky;top:0;z-index:5;background:#090914ee;backdrop-filter:blur
 button{cursor:pointer;border:0;color:white;background:#24243b;padding:10px 14px;border-radius:22px;font-weight:600}
 button.active, .primary{background:linear-gradient(120deg,#6d28d9,#9333ea)}
 main {
-  width: 1400px;
-  max-width: none;
-  margin: 0;
+  width: 100px;
+  max-width: 1400;
+  margin: 0 auto;
   padding: 20px;
 }
 .hero{padding:26px;border:1px solid #383052;border-radius:18px;background:linear-gradient(110deg,#21123c,#11152e);margin-bottom:20px}
@@ -48,7 +48,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-width: 1100px;
+  min-width: 0px;
 }
 
 .main-nav {
@@ -211,6 +211,7 @@ main {
 
 .slideshow-hero {
   position: relative;
+  width: 100%;
   min-height: 420px;
   padding: 0;
   overflow: hidden;
@@ -228,6 +229,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   opacity: 0;
   animation: heroFade 12s infinite;
 }
@@ -251,7 +253,7 @@ main {
   z-index: 2;
   bottom: 25px;
   left: 25px;
-    }
+}
   
 </style>
 </head>
