@@ -22,15 +22,27 @@ main {
 .hero{padding:26px;border:1px solid #383052;border-radius:18px;background:linear-gradient(110deg,#21123c,#11152e);margin-bottom:20px}
 .hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,38px)}.hero p{color:#c5bddf;margin:0}
 .filters{display:flex;gap:9px;overflow:auto;padding:4px 0 17px}.filters button{white-space:nowrap;background:#171728;border:1px solid var(--line)}.filters button.active{background:var(--purple)}
-.grid{columns:4 210px;column-gap:14px}.card {
+.grid {
+  columns: 4 210px;
+  column-gap: 14px;
+}
+
+.card {
   break-inside: avoid;
   margin: 0 0 18px;
   background: #11111f;
   border: 1px solid #29243f;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   position: relative;
   transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
 }
 
 .card:hover {
